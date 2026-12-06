@@ -1,0 +1,38 @@
+/* Μικρές προσθήκες πάνω στο Bulma (το Bulma είναι mobile-first). */
+:root { color-scheme: light; }
+body { min-height: 100vh; background: #f5f7fb; }
+.box { border: 1px solid #e7eaf0; box-shadow: 0 5px 20px rgba(30, 45, 80, .045); }
+
+/* Κουμπιά αρκετά μεγάλα για αφή (τουλάχιστον 44px) */
+.button { min-height: 44px; }
+.input, .select select { min-height: 44px; }
+.navbar-burger { height: 3.25rem; width: 3.25rem; }
+
+/* Κάρτα βιβλίου/εγγραφής: στο κινητό κάθετα, από tablet και πάνω σε μία γραμμή */
+.item-card { display: flex; flex-direction: column; gap: .75rem; }
+.item-card .item-info { min-width: 0; overflow-wrap: anywhere; }
+.item-card .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+@media (min-width: 768px) {
+  .item-card { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.map { height: 300px; width: 100%; border-radius: 8px; }
+@media (min-width: 768px) { .map { height: 400px; } }
+
+/* Προστασία από οριζόντια κύλιση: τίποτα (π.χ. τα tiles του χάρτη) δεν διευρύνει τη σελίδα */
+html, body { overflow-x: hidden; max-width: 100%; }
+img, svg { max-width: 100%; height: auto; }
+
+/* Δημόσια σελίδα: διάταξη με CSS grid, χωρίς αρνητικά margins των Bulma columns */
+.hero-grid { display: grid; gap: 1.5rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
+.hero-grid > * { min-width: 0; }
+.hero-grid .title, .hero-grid .subtitle { overflow-wrap: anywhere; }
+.info-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.info-grid > * { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .info-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Ο χάρτης κόβει αυστηρά ό,τι βγαίνει εκτός πλαισίου (tiles, popup) */
+.map { overflow: hidden; contain: paint; position: relative; max-width: 100%; }
